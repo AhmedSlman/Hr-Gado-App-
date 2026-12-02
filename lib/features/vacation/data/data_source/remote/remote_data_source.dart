@@ -2,7 +2,6 @@ import 'package:dartz/dartz.dart';
 
 import '../../../../../core/network/api_consumer.dart';
 import '../../../../../core/error/result_extensions.dart';
-import '../../models/response/vacation_model.dart';
 import '../../models/request/vacation_submit_request.dart';
 import 'endpoints.dart';
 import '../../models/response/api_message_response.dart';
@@ -28,9 +27,9 @@ class VacationRemoteDataSourceImpl implements VacationRemoteDataSource {
   ) async {
     final result = await _apiConsumer.post<ApiMessageResponse>(
       path: VacationEndpoints.submit,
-      body: request.toFormMap(),
+      body: await request.toFormMap(),
       isFormData: true,
-      headers: const {'Accept': 'application/vnd.api+json'},
+      headers: const {'Accept': 'application/json'},
       parser: (json) => ApiMessageResponse.fromJson(json),
     );
 
@@ -48,7 +47,7 @@ class VacationRemoteDataSourceImpl implements VacationRemoteDataSource {
       path: AdvanceEndpoints.submit,
       body: request.toFormMap(),
       isFormData: true,
-      headers: const {'Accept': 'application/vnd.api+json'},
+      headers: const {'Accept': 'application/json'},
       parser: (json) => ApiMessageResponse.fromJson(json),
     );
 
@@ -62,7 +61,7 @@ class VacationRemoteDataSourceImpl implements VacationRemoteDataSource {
   Future<Result<VacationListResponse>> fetchVacations() async {
     final result = await _apiConsumer.get<VacationListResponse>(
       path: VacationEndpoints.submit,
-      headers: const {'Accept': 'application/vnd.api+json'},
+      headers: const {'Accept': 'application/json'},
       parser: (json) => VacationListResponse.fromRoot(json),
     );
 
@@ -76,7 +75,7 @@ class VacationRemoteDataSourceImpl implements VacationRemoteDataSource {
   Future<Result<AdvanceListResponse>> fetchAdvances() async {
     final result = await _apiConsumer.get<AdvanceListResponse>(
       path: AdvanceEndpoints.list,
-      headers: const {'Accept': 'application/vnd.api+json'},
+      headers: const {'Accept': 'application/json'},
       parser: (json) => AdvanceListResponse.fromRoot(json),
     );
 

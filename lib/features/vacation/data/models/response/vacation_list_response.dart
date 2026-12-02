@@ -1,3 +1,5 @@
+import 'package:hr_app/core/common/leave_attachment.dart';
+
 class VacationStats {
   final int allowedOffDays;
   final int usedOffDays;
@@ -27,6 +29,7 @@ class VacationStats {
 }
 
 class VacationLeaveItem {
+  final List<LeaveAttachment> attachments;
   final int id;
   final String date; // e.g., "الخميس, 30 أكتوبر"
   final String numOfDays; // e.g., "33 يوم"
@@ -35,6 +38,7 @@ class VacationLeaveItem {
   final String statusColor;
 
   const VacationLeaveItem({
+    this.attachments = const [],
     required this.id,
     required this.date,
     required this.numOfDays,
@@ -44,8 +48,10 @@ class VacationLeaveItem {
   });
 
   factory VacationLeaveItem.fromJson(Map<String, dynamic> json) {
-    final status = (json['status'] ?? {}) as Map<String, dynamic>;
+    final status =
+        (json['status'] ?? <String, dynamic>{}) as Map<String, dynamic>;
     return VacationLeaveItem(
+      attachments: LeaveAttachment.parse(json['attachments']),
       id: (json['id'] ?? 0) as int,
       date: (json['date'] ?? '').toString(),
       numOfDays: (json['num_of_days'] ?? '').toString(),
@@ -63,9 +69,9 @@ class VacationListResponse {
   const VacationListResponse({required this.stats, required this.leaves});
 
   factory VacationListResponse.fromRoot(Map<String, dynamic> json) {
-    final data = (json['data'] ?? {}) as Map<String, dynamic>;
+    final data = (json['data'] ?? <String, dynamic>{}) as Map<String, dynamic>;
     final stats = VacationStats.fromJson(
-      (data['stats'] ?? {}) as Map<String, dynamic>,
+      (data['stats'] ?? <String, dynamic>{}) as Map<String, dynamic>,
     );
     final leavesJson = (data['leaves'] ?? []) as List;
     final leaves = leavesJson

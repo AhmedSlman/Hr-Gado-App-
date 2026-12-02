@@ -1,3 +1,5 @@
+import 'package:hr_app/core/common/leave_attachment.dart';
+import 'package:hr_app/core/common/widgets/leave_attachments_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:hr_app/core/theme/app_colors.dart';
 import 'package:hr_app/core/theme/app_typography.dart';
@@ -10,8 +12,10 @@ class VacationRequestListItemWidget extends StatelessWidget {
     required this.rangeDateText,
     required this.statusText,
     required this.statusColor,
+    this.attachments = const [],
   });
 
+  final List<LeaveAttachment> attachments;
   final String titleDateText;
   final String daysCountText;
   final String rangeDateText;
@@ -69,6 +73,7 @@ class VacationRequestListItemWidget extends StatelessWidget {
                         ),
                       ),
                     ),
+                    LeaveAttachmentsWidget(attachments: attachments),
                     const SizedBox(height: 8),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,

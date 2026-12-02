@@ -30,6 +30,17 @@ class LongVacationWidget extends StatelessWidget {
             controller: reasonController,
             hintText: VacationConstants.reasonHint,
             maxLines: 4,
+            validator: (value) => (value?.trim().length ?? 0) > 255
+                ? 'الحد الأقصى 255 حرفاً'
+                : null,
+          ),
+          Text(
+            '${reasonController.text.trim().length}/255',
+            style: TextStyle(
+              color: reasonController.text.trim().length > 255
+                  ? Colors.red
+                  : null,
+            ),
           ),
         ],
       ),

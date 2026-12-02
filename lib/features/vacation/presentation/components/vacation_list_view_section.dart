@@ -38,6 +38,7 @@ class VacationListViewSection extends StatelessWidget {
               final it = leaves[index];
               return VacationRequestListItemWidget(
                 titleDateText: it.date,
+                attachments: it.attachments,
                 daysCountText: it.numOfDays,
                 rangeDateText: it.from,
                 statusText: it.statusLabel,

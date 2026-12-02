@@ -78,7 +78,7 @@ class _AdvanceTapSectionState extends State<AdvanceTapSection>
     super.build(context);
     return BlocConsumer<VacationCubit, VacationStates>(
       listener: (context, state) {
-        if (state is VacationSubmitSuccess) {
+        if (state is VacationSubmitSuccess && state.isAdvance) {
           // clear amount field and repayment period on success
           FocusScope.of(context).unfocus();
           setState(() {
@@ -101,7 +101,7 @@ class _AdvanceTapSectionState extends State<AdvanceTapSection>
           setState(() {
             _lastAdvanceDate = state.response.stats.latestAdvanceDate;
           });
-        } else if (state is VacationSubmitError) {
+        } else if (state is VacationSubmitError && state.isAdvance) {
           // استخدام Future.delayed لتأخير عرض رسالة الخطأ (متوافق مع go_router)
           Future.delayed(const Duration(milliseconds: 300), () {
             if (mounted && context.mounted) {

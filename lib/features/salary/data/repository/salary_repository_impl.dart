@@ -16,8 +16,14 @@ class SalaryRepositoryImpl implements SalaryRepository {
   ) => remoteDataSource.getPersonalReports(filters);
 
   @override
-  Future<Result<SalarySummaryResponse>> getMySalarySummary() async {
-    final result = await remoteDataSource.getMySalarySummary();
+  Future<Result<SalarySummaryResponse>> getMySalarySummary({
+    int? month,
+    int? year,
+  }) async {
+    final result = await remoteDataSource.getMySalarySummary(
+      month: month,
+      year: year,
+    );
     return result;
   }
 

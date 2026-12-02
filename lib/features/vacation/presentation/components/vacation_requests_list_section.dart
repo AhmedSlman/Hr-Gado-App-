@@ -48,7 +48,6 @@ class VacationRequestsListSection extends StatelessWidget {
         ),
         const SizedBox(height: 12),
         SizedBox(
-          height: 200,
           child: BlocConsumer<VacationCubit, VacationStates>(
             buildWhen: (prev, curr) =>
                 curr is VacationLoading ||
@@ -67,12 +66,14 @@ class VacationRequestsListSection extends StatelessWidget {
               final count = leaves.length > 2 ? 2 : leaves.length;
               return ListView.builder(
                 padding: const EdgeInsets.all(0),
+                shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
                 itemCount: count,
                 itemBuilder: (context, index) {
                   final it = leaves[index];
                   return VacationRequestListItemWidget(
                     titleDateText: it.date,
+                    attachments: it.attachments,
                     daysCountText: it.numOfDays,
                     rangeDateText: it.from,
                     statusText: it.statusLabel,

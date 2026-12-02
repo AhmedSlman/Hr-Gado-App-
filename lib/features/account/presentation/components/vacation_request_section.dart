@@ -1,3 +1,4 @@
+import 'package:hr_app/core/common/widgets/leave_attachments_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:hr_app/features/account/data/models/response/vacation_details_model.dart';
@@ -7,15 +8,13 @@ import 'package:hr_app/features/account/presentation/widgets/leave_request_field
 class VacationRequestSection extends StatelessWidget {
   final VacationDetailsModel data;
 
-  const VacationRequestSection({
-    super.key,
-    required this.data,
-  });
+  const VacationRequestSection({super.key, required this.data});
 
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
+        LeaveAttachmentsWidget(attachments: data.attachments),
         // Leave balance section
         LeaveBalanceItemWidget(
           label: 'عدد ايام الاجازات',
@@ -51,4 +50,3 @@ class VacationRequestSection extends StatelessWidget {
     );
   }
 }
-

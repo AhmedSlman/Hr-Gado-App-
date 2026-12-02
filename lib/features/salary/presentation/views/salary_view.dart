@@ -1,3 +1,4 @@
+import '../widgets/salary_period_selector.dart';
 import 'package:go_router/go_router.dart';
 import '../../router/salary_names.dart';
 import '../../logic/salary_cubit.dart';
@@ -23,6 +24,7 @@ class SalaryView extends StatelessWidget {
               },
               child: const Text('تقاريري المؤكدة'),
             ),
+            const SalaryPeriodSelector(),
             const Expanded(child: SalaryBodySection()),
           ],
         ),

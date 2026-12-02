@@ -9,12 +9,14 @@ class VacationSubmitting extends VacationStates {}
 
 class VacationSubmitSuccess extends VacationStates {
   final String message;
-  VacationSubmitSuccess(this.message);
+  final bool isAdvance;
+  VacationSubmitSuccess(this.message, {this.isAdvance = false});
 }
 
 class VacationSubmitError extends VacationStates {
   final String message;
-  VacationSubmitError(this.message);
+  final bool isAdvance;
+  VacationSubmitError(this.message, {this.isAdvance = false});
 }
 
 class VacationLoading extends VacationStates {}

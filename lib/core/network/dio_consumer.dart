@@ -161,23 +161,24 @@ class DioConsumer implements ApiConsumer {
     bool showLoading = false,
   }) {
     // Check if headers specify form-urlencoded content type
-    final isFormUrlEncoded = headers?['Content-Type'] == 'application/x-www-form-urlencoded';
-    
+    final isFormUrlEncoded =
+        headers?['Content-Type'] == 'application/x-www-form-urlencoded';
+
     // Only update headers if not form-urlencoded (to preserve custom Content-Type)
     if (!isFormUrlEncoded) {
       _updateHeaders(method: 'PUT', isFile: isFormData);
     }
-    
+
     return _handleRequest<T>(
       request: () {
         // For form-urlencoded, Dio automatically encodes Map as form-urlencoded
         // when Content-Type is set to application/x-www-form-urlencoded
-        final data = isFormData 
+        final data = isFormData
             ? FormData.fromMap(body ?? {})
             : (isFormUrlEncoded && body != null)
-                ? body // Dio will encode Map as form-urlencoded automatically
-                : body;
-        
+            ? body // Dio will encode Map as form-urlencoded automatically
+            : body;
+
         return _dio.put(
           path,
           data: data,
@@ -266,6 +267,7 @@ class DioConsumer implements ApiConsumer {
     void Function(int received, int total)? onProgress,
     bool showLoading = false,
   }) async {
+    final requestSession = UserHelper.currentToken;
     try {
       _updateHeaders(method: 'GET');
       await _dio.download(
@@ -277,6 +279,9 @@ class DioConsumer implements ApiConsumer {
       );
       return ApiResult.success(savePath);
     } on DioException catch (e) {
+      if (e.response?.statusCode == 401 && requestSession != null) {
+        unawaited(PushService.instance.expireSession(requestSession));
+      }
       return ApiResult.failure(ErrorHandler.handleDioException(e));
     } catch (e, stackTrace) {
       return ApiResult.failure(

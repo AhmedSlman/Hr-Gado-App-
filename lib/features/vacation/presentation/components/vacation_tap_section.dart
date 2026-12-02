@@ -1,3 +1,5 @@
+import 'package:file_picker/file_picker.dart';
+import '../widgets/leave_file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -27,8 +29,19 @@ class VacationTapSection extends StatefulWidget {
 
 class _VacationTapSectionState extends State<VacationTapSection>
     with AutomaticKeepAliveClientMixin {
+  List<PlatformFile> _attachments = [];
   VacationType _selectedType = VacationType.normal;
   final TextEditingController _reasonController = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+    _reasonController.addListener(_reasonChanged);
+  }
+
+  void _reasonChanged() {
+    if (mounted) setState(() {});
+  }
 
   final int _totalDays = 0;
   final int _consumedDays = 0;
@@ -76,15 +89,18 @@ class _VacationTapSectionState extends State<VacationTapSection>
 
   @override
   void dispose() {
+    _reasonController.removeListener(_reasonChanged);
     _reasonController.dispose();
     super.dispose();
   }
 
   bool get _canSubmit {
+    if (_startDate == null || _endDate == null) return false;
     if (_selectedType == VacationType.normal) {
       return _startDate != null && _endDate != null && _requestedDays != null;
     }
-    return _reasonController.text.trim().isNotEmpty;
+    return _reasonController.text.trim().isNotEmpty &&
+        _reasonController.text.trim().length <= 255;
   }
 
   void _handleSubmit(BuildContext context) {
@@ -101,6 +117,7 @@ class _VacationTapSectionState extends State<VacationTapSection>
     final to = _formatDate(_endDate);
     final req = VacationSubmitRequest(
       type: type,
+      attachments: List.unmodifiable(_attachments),
       fromDate: from,
       toDate: to,
       reason: _selectedType == VacationType.longTerm
@@ -122,11 +139,12 @@ class _VacationTapSectionState extends State<VacationTapSection>
             _stats = state.response.stats;
           });
         }
-        if (state is VacationSubmitSuccess) {
+        if (state is VacationSubmitSuccess && !state.isAdvance) {
           // clear all fields on success
           FocusScope.of(context).unfocus();
           setState(() {
             _reasonController.clear();
+            _attachments = [];
             _startDate = null;
             _endDate = null;
           });
@@ -142,7 +160,7 @@ class _VacationTapSectionState extends State<VacationTapSection>
               );
             }
           });
-        } else if (state is VacationSubmitError) {
+        } else if (state is VacationSubmitError && !state.isAdvance) {
           // استخدام Future.delayed لتأخير عرض رسالة الخطأ (متوافق مع go_router)
           Future.delayed(const Duration(milliseconds: 300), () {
             if (mounted && context.mounted) {
@@ -191,6 +209,11 @@ class _VacationTapSectionState extends State<VacationTapSection>
               ),
               SizedBox(height: 16.h),
               DaysRequiredWidget(requestedDays: _requestedDays),
+              LeaveFilePicker(
+                files: _attachments,
+                enabled: !isLoading,
+                onChanged: (files) => setState(() => _attachments = files),
+              ),
               const SizedBox(height: 24),
               CustomButton(
                 height: 45.h,

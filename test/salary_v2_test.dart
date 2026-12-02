@@ -69,6 +69,7 @@ class FakeRepository implements SalaryRepository {
   final pending = <Completer<Result<PersonalReportsResponse>>>[];
   final filters = <ReportFilters>[];
   int salaryReads = 0;
+  final salaryPeriods = <Map<String, int?>>[];
   @override
   Future<Result<PersonalReportsResponse>> getPersonalReports(
     ReportFilters filters,
@@ -80,8 +81,12 @@ class FakeRepository implements SalaryRepository {
   }
 
   @override
-  Future<Result<SalarySummaryResponse>> getMySalarySummary() async {
+  Future<Result<SalarySummaryResponse>> getMySalarySummary({
+    int? month,
+    int? year,
+  }) async {
     salaryReads++;
+    salaryPeriods.add({'month': month, 'year': year});
     return Right(SalarySummaryResponse.fromJson({'data': managerData()}));
   }
 

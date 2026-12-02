@@ -1,7 +1,11 @@
+import 'package:file_picker/file_picker.dart';
+import 'package:hr_app/core/common/leave_attachment.dart';
+
 class VacationSubmitRequest {
   final String type; // 'normal' | 'long_term'
   final String fromDate; // YYYY-MM-DD
   final String toDate; // YYYY-MM-DD
+  final List<PlatformFile> attachments;
   final String? reason;
 
   const VacationSubmitRequest({
@@ -9,11 +13,14 @@ class VacationSubmitRequest {
     required this.fromDate,
     required this.toDate,
     this.reason,
+    this.attachments = const [],
   });
 
-  Map<String, dynamic> toFormMap() {
+  Future<Map<String, dynamic>> toFormMap() async {
     return {
       'type': type,
+      if (attachments.isNotEmpty)
+        'attachments[]': await LeaveUpload.multipart(attachments),
       'from': fromDate,
       'to': toDate,
       if (reason != null && reason!.isNotEmpty) 'reason': reason,

@@ -9,7 +9,10 @@ import '../../models/response/salary_model.dart';
 import '../../repository/endpoints.dart';
 
 abstract class SalaryRemoteDataSource {
-  Future<Result<SalarySummaryResponse>> getMySalarySummary();
+  Future<Result<SalarySummaryResponse>> getMySalarySummary({
+    int? month,
+    int? year,
+  });
   Future<Result<ReportResponse>> getReportDetails(int reportId);
   Future<Result<PersonalReportsResponse>> getPersonalReports(
     ReportFilters filters,
@@ -37,9 +40,16 @@ class SalaryRemoteDataSourceImpl implements SalaryRemoteDataSource {
   }
 
   @override
-  Future<Result<SalarySummaryResponse>> getMySalarySummary() async {
+  Future<Result<SalarySummaryResponse>> getMySalarySummary({
+    int? month,
+    int? year,
+  }) async {
     final result = await _apiConsumer.get<SalarySummaryResponse>(
       path: SalaryEndpoints.mySalarySummary,
+      queryParameters: {
+        if (month != null) 'month': month,
+        if (year != null) 'year': year,
+      },
       parser: (json) => SalarySummaryResponse.fromJson(
         json,
         employeeType: currentSalaryType(),
